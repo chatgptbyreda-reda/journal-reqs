@@ -9,6 +9,10 @@ desk rejection. Every entry in this database was read off the journal's own
 author guidelines on the date recorded in the file, and the sentence is quoted
 next to the limit it supports.
 
+The manuscript side of the same work, from search strings to a pooled estimate
+and a scaffolded manuscript, is
+[sysreview](https://github.com/chatgptbyreda-reda/sysreview).
+
 ## What it will not do
 
 - **It will not guess.** If the page that was checked does not state a limit,
