@@ -1,1 +1,114 @@
-
+{
+  "slug": "nature-genetics",
+  "journal": "Nature Genetics",
+  "publisher": "Springer Nature",
+  "checked": "2026-12-06",
+  "sources": [
+    {
+      "id": "content-types",
+      "title": "Content Types",
+      "url": "https://www.nature.com/ng/content",
+      "checked": "2026-12-06"
+    },
+    {
+      "id": "guidelines",
+      "title": "Submission Guidelines",
+      "url": "https://www.nature.com/ng/for-authors",
+      "checked": "2026-12-06"
+    }
+  ],
+  "article_types": [
+    {
+      "name": "Article",
+      "limits": [
+        {
+          "field": "main_text_words",
+          "source": "content-types",
+          "quote": "Main text – up to 4,000 words, excluding abstract, Methods, references and figure legends.",
+          "max": 4000
+        },
+        {
+          "field": "abstract_words",
+          "source": "content-types",
+          "quote": "Abstract – up to 150 words, unreferenced.",
+          "max": 150
+        },
+        {
+          "field": "display_items",
+          "source": "content-types",
+          "quote": "Display items – up to 8 items (figures and/or tables).",
+          "max": 8
+        }
+      ]
+    },
+    {
+      "name": "Letter",
+      "limits": [
+        {
+          "field": "main_text_words",
+          "source": "content-types",
+          "quote": "Main text – up to 2,000 words, excluding the introductory paragraph, online Methods, references and figure legends.",
+          "max": 2000
+        },
+        {
+          "field": "abstract_words",
+          "source": "content-types",
+          "quote": "Introductory paragraph (not abstract) up to 150 words, summarizing the background, rationale, main results and implications.",
+          "max": 150
+        }
+      ]
+    },
+    {
+      "name": "Brief Communication",
+      "limits": [
+        {
+          "field": "abstract_words",
+          "source": "content-types",
+          "quote": "Brief unreferenced abstract – 3 sentences, up to 70 words.",
+          "max": 70
+        },
+        {
+          "field": "main_text_words",
+          "source": "content-types",
+          "quote": "Main text –1,000-1,500 words, including abstract, references and figure legends, and contains no headings.",
+          "max": 1500
+        }
+      ]
+    },
+    {
+      "name": "Analysis",
+      "limits": [
+        {
+          "field": "main_text_words",
+          "source": "content-types",
+          "quote": "Main text – up to 3,000 words (excluding abstract, online Methods, references and figure legends).",
+          "max": 3000
+        },
+        {
+          "field": "abstract_words",
+          "source": "content-types",
+          "quote": "Abstract – 100-150 words, unreferenced.",
+          "max": 150
+        },
+        {
+          "field": "display_items",
+          "source": "content-types",
+          "quote": "Display items – up to 6 items (figures and/or tables).",
+          "max": 6
+        }
+      ]
+    }
+  ],
+  "requirements": {
+    "orcid": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "corresponding authors are asked to link an ORCID iD before final acceptance",
+      "quote": "Before final acceptance, we request that corresponding authors of accepted papers link their Open Researcher and Contributor Identifier (ORCID) to their manuscript tracking system account"
+    },
+    "data_availability": {
+      "stated": false,
+      "note": "the pages checked here do not state the data availability requirement; it sits in the journal's editorial policies"
+    }
+  }
+}
