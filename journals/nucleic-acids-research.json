@@ -1,0 +1,46 @@
+{
+  "slug": "nucleic-acids-research",
+  "journal": "Nucleic Acids Research",
+  "publisher": "Oxford University Press",
+  "checked": "2026-12-06",
+  "sources": [
+    {
+      "id": "guidelines",
+      "title": "Author guidelines",
+      "url": "https://academic.oup.com/nar/pages/General_Instructions",
+      "checked": "2026-12-06"
+    }
+  ],
+  "article_types": [
+    {
+      "name": "Article",
+      "limits": []
+    }
+  ],
+  "requirements": {
+    "data_availability": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "a data availability statement is required",
+      "quote": "The inclusion of a data availability statement is a requirement for papers published in the Journal."
+    },
+    "orcid": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "required for the submitting author at submission",
+      "quote": "Submitting authors are required to provide an ORCID iD (Open Researcher and Contributor iD) at submission."
+    },
+    "preprint": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "an Author’s Original Version may be posted before submission",
+      "quote": "As an author, you retain the right to make an Author’s Original Version (preprint) available through various channels and this does not prevent submission to the Journal."
+    },
+    "publication_charge": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "fully open access: the open access charge or an institutional agreement must cover the APC",
+      "quote": "As the Journal is fully open access, you must pay the open access charge or request to use an institutional agreement to pay the article processing charge (APC) through our licencing and payment portal, SciPris."
+    }
+  }
+}
