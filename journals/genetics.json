@@ -1,1 +1,64 @@
-
+{
+  "slug": "genetics",
+  "journal": "Genetics",
+  "publisher": "Genetics Society of America / Oxford University Press",
+  "checked": "2026-12-06",
+  "sources": [
+    {
+      "id": "guidelines",
+      "title": "Author guidelines",
+      "url": "https://academic.oup.com/genetics/pages/General_Instructions",
+      "checked": "2026-12-06"
+    }
+  ],
+  "article_types": [
+    {
+      "name": "Investigations",
+      "limits": [
+        {
+          "field": "main_text_words",
+          "source": "guidelines",
+          "quote": "Investigations are full-length research articles that present novel findings. There are no length restrictions.",
+          "unlimited": true
+        }
+      ]
+    },
+    {
+      "name": "Brief Investigation",
+      "limits": [
+        {
+          "field": "main_text_words",
+          "source": "guidelines",
+          "quote": "Brief Investigations should not exceed 3000 words, excluding abstract, tables, figure legends, and literature cited.",
+          "max": 3000
+        }
+      ]
+    }
+  ],
+  "requirements": {
+    "data_availability": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "a data availability statement is required",
+      "quote": "The inclusion of a data availability statement is a requirement for papers published in the Journal."
+    },
+    "orcid": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "encouraged, not required",
+      "quote": "Authors are encouraged to provide their ORCID iDs (Open Researcher and Contributor iDs) at submission and take advantage of the benefits of participating in ORCID."
+    },
+    "preprint": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "an Author’s Original Version may be posted before submission",
+      "quote": "As an author, you retain the right to make an Author’s Original Version (preprint) available through various channels and this does not prevent submission to the Journal."
+    },
+    "publication_charge": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "open access articles carry an all-inclusive APC of $4,124 for GSA members and $4,795 for non-members",
+      "quote": "Papers published under one of the open access licenses offered by GENETICS incur an all-inclusive APC of $4,124 for society members and $4,795 for non-members."
+    }
+  }
+}
