@@ -1,0 +1,71 @@
+{
+  "slug": "plos-genetics",
+  "journal": "PLOS Genetics",
+  "publisher": "PLOS",
+  "checked": "2026-12-06",
+  "sources": [
+    {
+      "id": "guidelines",
+      "title": "Submission Guidelines",
+      "url": "https://journals.plos.org/plosgenetics/s/submission-guidelines",
+      "checked": "2026-12-06"
+    }
+  ],
+  "article_types": [
+    {
+      "name": "Research article",
+      "limits": [
+        {
+          "field": "main_text_words",
+          "source": "guidelines",
+          "quote": "Manuscripts can be any length. There are no restrictions on word count, number of figures, or amount of supporting information.",
+          "unlimited": true
+        },
+        {
+          "field": "display_items",
+          "source": "guidelines",
+          "quote": "Manuscripts can be any length. There are no restrictions on word count, number of figures, or amount of supporting information.",
+          "unlimited": true
+        },
+        {
+          "field": "abstract_words",
+          "source": "guidelines",
+          "quote": "The Abstract should be succinct; it must not exceed 300 words.",
+          "max": 300
+        }
+      ]
+    }
+  ],
+  "requirements": {
+    "author_summary": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "a 150-200 word non-technical summary after the abstract",
+      "quote": "We ask that all authors of research articles include a 150-200 word non-technical summary of the work as part of the manuscript to immediately follow the abstract."
+    },
+    "data_availability": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "a Data Availability Statement is required at submission",
+      "quote": "When submitting a manuscript online, authors must provide a Data Availability Statement describing compliance with PLOS's policy."
+    },
+    "orcid": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "required for the corresponding author at submission",
+      "quote": "The corresponding author must provide an ORCID iD at the time of submission by entering it in the user profile in the submission system."
+    },
+    "preprint": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "a preprint does not count against the manuscript",
+      "quote": "Deposition of manuscripts with preprint servers does not impact consideration of the manuscript at any PLOS journal."
+    },
+    "reference_style": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "Vancouver, following the ICMJE sample references",
+      "quote": "PLOS uses “Vancouver” style, as outlined in the ICMJE sample references."
+    }
+  }
+}
