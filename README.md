@@ -1,0 +1,109 @@
+# journal-reqs
+
+What eight genetics journals actually ask for, with the page each answer came
+from and the sentence that says it.
+
+Word limits, abstract limits, data availability statements, ORCID rules and
+publication charges are easy to get wrong from memory, and a wrong one costs a
+desk rejection. Every entry in this database was read off the journal's own
+author guidelines on the date recorded in the file, and the sentence is quoted
+next to the limit it supports.
+
+## What it will not do
+
+- **It will not guess.** If the page that was checked does not state a limit,
+  the field says `not stated` and `check` prints `unknown`. Unknown means we do
+  not know; it does not mean the journal allows it.
+- **It will not stay true forever.** Publishers change their guidelines. Every
+  entry carries the date its pages were read. Read the page again before you
+  submit.
+- **It is not a complete submission checklist.** Reporting checklists, ethics
+  statements, figure resolution, cover letter requirements and most formatting
+  details are not recorded here. What is recorded is what was on the page and
+  mattered enough to quote.
+
+## Quick start
+
+```bash
+git clone https://github.com/chatgptbyreda-reda/journal-reqs.git
+cd journal-reqs
+
+# what is in the database
+python3 journalreq.py list
+
+# one journal, with its sources and the quoted sentences
+python3 journalreq.py show nature-genetics
+
+# does my manuscript fit? exit code 1 if something is over the limit
+python3 journalreq.py check --journal nature-genetics --words 4500 \
+    --abstract-words 180 --display-items 9
+
+# the same, for a named article type
+python3 journalreq.py check --journal genetics --article-type "Brief Investigation" --words 3200
+
+# is every stated fact still attached to a source and a quote?
+python3 journalreq.py verify
+```
+
+```
+$ python3 journalreq.py check --journal nature-genetics --words 4500 --abstract-words 180
+Nature Genetics, Article
+  over    main text words  4500 > limit 4000
+  over    abstract words   180 > limit 150
+```
+
+## The provenance rule
+
+Every stated fact in `journals/*.json` carries four things:
+
+| Key | Meaning |
+| --- | --- |
+| `source` | the `id` of an entry in that journal's `sources` list |
+| `quote` | the sentence, copied from the page, that states the fact |
+| `sources[].url` | the page it was read from |
+| `checked` | the date it was read |
+
+`python3 journalreq.py verify` fails if a stated fact has no quote, or names a
+source that is not listed. The tests run it too, so a fact cannot drift away
+from its evidence.
+
+A requirement that the checked pages do not answer is recorded as
+`{"stated": false, "note": "..."}` rather than being left out, so the gap is
+visible instead of looking like an oversight.
+
+## What is in the database
+
+| Journal | Article types with limits | Requirements recorded |
+| --- | --- | --- |
+| PLOS Genetics | no length limit stated; abstract 300 words | author summary, data availability, ORCID, preprint, Vancouver references |
+| Genome Biology | none stated on the page checked | figure and table text limits, data availability, dataset citation, APC |
+| BMC Genomics | none stated on the page checked | figure and table text limits, data availability, dataset citation, APC |
+| Genetics | Investigations: no limit; Brief Investigation: 3000 words | data availability, ORCID (encouraged), preprint, APC |
+| G3 | Investigations: no limit; Dialogue and Debate: 2,500 words | data availability, ORCID (encouraged), preprint, APC |
+| Nucleic Acids Research | none stated on the page checked | data availability, ORCID (required), preprint, APC |
+| Molecular Biology and Evolution | abstract 250 words; Brief Communication: abstract 150, text 2,000, 3 display items | data availability, ORCID (required), preprint, APC |
+| Nature Genetics | Article 4,000 words / abstract 150 / 8 items; Letter 2,000 / 150; Brief Communication 1,500 / 70; Analysis 3,000 / 150 / 6 | ORCID at acceptance |
+
+"None stated on the page checked" is the honest answer for a page that never
+mentions a word count, not a claim that the journal has no limit.
+
+## Adding a journal
+
+1. Copy the shape of an existing file in `journals/`. The slug is the filename.
+2. Add each page you read to `sources`, with its URL and the date you read it.
+3. For every limit or requirement, copy the sentence into `quote`. Do not
+   paraphrase it.
+4. If the page is silent, write `"stated": false` with a note saying so.
+5. Run `python3 journalreq.py verify` and `python3 -m unittest -v`.
+
+## Install and test
+
+```bash
+python3 -m unittest -v
+```
+
+Python 3.8 or newer, standard library only, no accounts and no API keys.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
