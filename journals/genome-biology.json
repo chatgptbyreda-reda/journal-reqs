@@ -1,0 +1,50 @@
+{
+  "slug": "genome-biology",
+  "journal": "Genome Biology",
+  "publisher": "BMC (Springer Nature)",
+  "checked": "2026-12-06",
+  "sources": [
+    {
+      "id": "guidelines",
+      "title": "Submission guidelines",
+      "url": "https://genomebiology.biomedcentral.com/submission-guidelines",
+      "checked": "2026-12-06"
+    }
+  ],
+  "article_types": [
+    {
+      "name": "Research article",
+      "limits": []
+    }
+  ],
+  "requirements": {
+    "figure_and_table_text": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "figure titles max 15 words and legends max 300 words; table titles max 15 words and legends max 300 words",
+      "quote": "Figure titles (max 15 words) and legends (max 300 words) should be provided in the main manuscript, not in the graphic file."
+    },
+    "data_availability": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "an ‘Availability of data and materials’ section is required for all manuscripts",
+      "quote": "For all manuscripts, information about data availability should be detailed in an ‘Availability of data and materials’ section."
+    },
+    "dataset_citation": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "public datasets must be cited in the reference list with an accession number or DOI",
+      "quote": "BioMed Central endorses the Force 11 Data Citation Principles and requires that all publicly available datasets be fully referenced in the reference list with an accession number or unique identifier such as a DOI."
+    },
+    "publication_charge": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "an article processing charge applies to every accepted article",
+      "quote": "An article processing charge (APC) applies for each article accepted for publication in Genome Biology."
+    },
+    "orcid": {
+      "stated": false,
+      "note": "the page mentions ORCID only as a way for reviewers to identify themselves, not as an author requirement"
+    }
+  }
+}
