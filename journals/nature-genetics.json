@@ -2,7 +2,7 @@
   "slug": "nature-genetics",
   "journal": "Nature Genetics",
   "publisher": "Springer Nature",
-  "checked": "2026-12-06",
+  "checked": "2026-12-07",
   "sources": [
     {
       "id": "content-types",
@@ -15,6 +15,12 @@
       "title": "Submission Guidelines",
       "url": "https://www.nature.com/ng/for-authors",
       "checked": "2026-12-06"
+    },
+    {
+      "id": "reporting-standards",
+      "title": "Reporting standards and availability of data, materials, code and protocols",
+      "url": "https://www.nature.com/ng/editorial-policies/reporting-standards",
+      "checked": "2026-12-07"
     }
   ],
   "article_types": [
@@ -107,8 +113,16 @@
       "quote": "Before final acceptance, we request that corresponding authors of accepted papers link their Open Researcher and Contributor Identifier (ORCID) to their manuscript tracking system account"
     },
     "data_availability": {
-      "stated": false,
-      "note": "the pages checked here do not state the data availability requirement; it sits in the journal's editorial policies"
+      "stated": true,
+      "source": "reporting-standards",
+      "text": "every published manuscript reporting original research must carry a data availability statement describing how the minimum dataset can be accessed",
+      "quote": "All published manuscripts reporting original research in Nature Portfolio journals must include a data availability statement."
+    },
+    "dataset_citation": {
+      "stated": true,
+      "source": "reporting-standards",
+      "text": "datasets deposited in repositories must be cited in the reference list as formal citations",
+      "quote": "Datasets that have been deposited in repositories should be included as formal citations in the article reference list."
     }
   }
 }
