@@ -56,6 +56,68 @@ Nature Genetics, Article
   over    abstract words   180 > limit 150
 ```
 
+## Choosing between the journals
+
+`match` puts every recorded article type beside one manuscript's size, so the
+list to aim at is the journals that fit rather than the ones you remember.
+
+```
+$ python3 journalreq.py match --words 4500 --abstract-words 180
+fits as it stands:
+  PLOS Genetics, Research article: abstract words 180 <= 300; main text words: no stated limit
+
+over a stated limit:
+  Nature Genetics, Article: main text words 4500 > 4000; abstract words 180 > 150
+  Nature Genetics, Brief Communication: main text words 4500 > 1500; abstract words 180 > 70
+
+cannot say:
+  Nucleic Acids Research, Article: the checked pages state no limit for this
+```
+
+A journal that states no limit counts as a fit, and says so. "Cannot say" means
+the pages checked did not answer the question, which is different from a fit.
+Exit code is 1 when nothing fits.
+
+## Checking a manuscript file
+
+`check --manuscript` counts the file itself, then compares the counts with the
+journal:
+
+```
+$ python3 journalreq.py check --journal nature-genetics --manuscript manuscript.md
+Measured manuscript.md
+  main text words   359
+  abstract words    42
+  counted sections  Abstract, Introduction, Methods, Results, Discussion
+  left out          A working title, References
+  ! 22 [TODO: ...] markers remain, so these counts are of an unfinished manuscript
+
+Nature Genetics, Article
+  ok      main text words  359 <= 4000
+  ok      abstract words   42 <= 150
+```
+
+The counts are arithmetic on the file, so here is exactly what they mean:
+
+- Only words under a heading are counted. The first heading in the file (the
+  title) is left out, and fenced code blocks are skipped, because a pasted
+  search string is not prose.
+- The abstract is the first section whose heading mentions an abstract.
+- Everything else counts as main text except the headings in `NOT_MAIN_TEXT`:
+  references, bibliography, acknowledgements, funding, competing interests,
+  supplementary, supporting information, appendix, author contributions. The
+  command prints which headings it counted and which it left out, because
+  journals draw this line in different places and you may need to count by hand
+  against their definition.
+- Display items are not counted from the file. Pass `--display-items` with your
+  own count.
+- If the file still holds `[TODO: ...]` markers the command says so, because a
+  word count of an unfinished manuscript means nothing yet.
+
+The scaffold from [sysreview](https://github.com/chatgptbyreda-reda/sysreview)
+(`python3 -m sysreview manuscript`) is written for this: fill in the marked
+sections, then run the check against the journal you picked.
+
 ## The provenance rule
 
 Every stated fact in `journals/*.json` carries four things:
