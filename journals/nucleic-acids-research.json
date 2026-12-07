@@ -2,19 +2,32 @@
   "slug": "nucleic-acids-research",
   "journal": "Nucleic Acids Research",
   "publisher": "Oxford University Press",
-  "checked": "2026-12-06",
+  "checked": "2026-12-07",
   "sources": [
     {
       "id": "guidelines",
       "title": "Author guidelines",
       "url": "https://academic.oup.com/nar/pages/General_Instructions",
       "checked": "2026-12-06"
+    },
+    {
+      "id": "author-guidelines",
+      "title": "Author guidelines, manuscript preparation",
+      "url": "https://academic.oup.com/nar/pages/author-guidelines",
+      "checked": "2026-12-07"
     }
   ],
   "article_types": [
     {
       "name": "Article",
-      "limits": []
+      "limits": [
+        {
+          "field": "abstract_words",
+          "source": "author-guidelines",
+          "quote": "Text abstracts must be written in English. Single paragraph, not exceeding 200 words.",
+          "max": 200
+        }
+      ]
     }
   ],
   "requirements": {
