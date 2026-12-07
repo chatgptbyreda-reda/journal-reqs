@@ -2,19 +2,32 @@
   "slug": "bmc-genomics",
   "journal": "BMC Genomics",
   "publisher": "BMC (Springer Nature)",
-  "checked": "2026-12-06",
+  "checked": "2026-12-07",
   "sources": [
     {
       "id": "guidelines",
       "title": "Submission guidelines",
       "url": "https://bmcgenomics.biomedcentral.com/submission-guidelines",
       "checked": "2026-12-06"
+    },
+    {
+      "id": "research-article",
+      "title": "Research article formatting rules",
+      "url": "https://link.springer.com/journal/12864/submission-guidelines/research-article",
+      "checked": "2026-12-07"
     }
   ],
   "article_types": [
     {
       "name": "Research article",
-      "limits": []
+      "limits": [
+        {
+          "field": "abstract_words",
+          "source": "research-article",
+          "quote": "The Abstract should not exceed 350 words.",
+          "max": 350
+        }
+      ]
     }
   ],
   "requirements": {
