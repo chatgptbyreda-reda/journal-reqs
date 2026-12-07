@@ -201,8 +201,10 @@ class RenderTest(unittest.TestCase):
         self.assertIn("not stated on the pages checked", text)
 
     def test_show_says_when_an_article_type_has_no_limits_recorded(self):
-        text = journalreq.render(journalreq.find("bmc-genomics"))
-        self.assertIn("no limits recorded for this article type", text)
+        journal = {"journal": "Test Journal", "publisher": "none", "checked": "2026-12-07",
+                   "sources": [], "requirements": {},
+                   "article_types": [{"name": "Research article", "limits": []}]}
+        self.assertIn("no limits recorded for this article type", journalreq.render(journal))
 
 
 if __name__ == "__main__":
