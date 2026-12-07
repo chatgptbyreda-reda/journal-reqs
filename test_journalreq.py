@@ -91,6 +91,103 @@ class CheckTest(unittest.TestCase):
         self.assertEqual(journalreq.main(["verify"]), 0)
 
 
+class MeasureTest(unittest.TestCase):
+    """Counting a manuscript is arithmetic; it must not count what is not prose."""
+
+    MANUSCRIPT = """# A working title
+
+## Abstract
+
+Background words here. Methods words here.
+
+## Introduction
+
+Intro words. [TODO: the gap this fills]
+
+## Methods
+
+### Search
+
+```bash
+python3 -m sysreview search --pico pico.json
+```
+
+Two more words.
+
+## References
+
+1. A reference that is not main text.
+"""
+
+    def setUp(self):
+        import tempfile
+        handle = tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8")
+        handle.write(self.MANUSCRIPT)
+        handle.close()
+        self.path = handle.name
+        self.measured = journalreq.measure_manuscript(self.path)
+
+    def tearDown(self):
+        import os
+        os.unlink(self.path)
+
+    def test_abstract_is_counted(self):
+        self.assertEqual(self.measured["abstract_words"], 6)
+
+    def test_code_blocks_and_references_are_not_main_text(self):
+        self.assertEqual(self.measured["main_text_words"], 10)
+
+    def test_the_title_is_left_out_and_named(self):
+        self.assertIn("A working title", self.measured["excluded"])
+
+    def test_references_are_named_as_left_out(self):
+        self.assertIn("References", self.measured["excluded"])
+
+    def test_open_decisions_are_counted(self):
+        self.assertEqual(self.measured["open_todos"], 1)
+
+    def test_a_file_with_no_abstract_heading_says_so(self):
+        import os
+        import tempfile
+        handle = tempfile.NamedTemporaryFile("w", suffix=".md", delete=False, encoding="utf-8")
+        handle.write("## Introduction\n\nOnly main text.\n")
+        handle.close()
+        try:
+            self.assertIsNone(journalreq.measure_manuscript(handle.name)["abstract_words"])
+        finally:
+            os.unlink(handle.name)
+
+    def test_check_reads_a_manuscript(self):
+        self.assertEqual(journalreq.main(["check", "--journal", "nature-genetics",
+                                          "--manuscript", self.path]), 0)
+
+
+class MatchTest(unittest.TestCase):
+    def run_match(self, *argv):
+        import contextlib
+        import io
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = journalreq.main(list(argv))
+        return code, out.getvalue()
+
+    def test_a_long_manuscript_is_named_against_the_limit_it_breaks(self):
+        code, text = self.run_match("match", "--words", "4500", "--abstract-words", "180")
+        self.assertEqual(code, 0)
+        self.assertIn("Nature Genetics, Article: main text words 4500 > 4000", text)
+        self.assertIn("PLOS Genetics, Research article", text)
+
+    def test_a_stated_no_limit_counts_as_a_fit(self):
+        code, text = self.run_match("match", "--words", "9000")
+        self.assertEqual(code, 0)
+        self.assertIn("no stated limit", text)
+
+    def test_nothing_described_fails(self):
+        code, text = self.run_match("match")
+        self.assertEqual(code, 1)
+        self.assertIn("nothing described", text)
+
+
 class RenderTest(unittest.TestCase):
     def test_show_prints_the_quote_beside_the_limit(self):
         text = journalreq.render(journalreq.find("nature-genetics"))
@@ -102,6 +199,10 @@ class RenderTest(unittest.TestCase):
     def test_show_says_when_a_field_is_not_stated(self):
         text = journalreq.render(journalreq.find("bmc-genomics"))
         self.assertIn("not stated on the pages checked", text)
+
+    def test_show_says_when_an_article_type_has_no_limits_recorded(self):
+        text = journalreq.render(journalreq.find("bmc-genomics"))
+        self.assertIn("no limits recorded for this article type", text)
 
 
 if __name__ == "__main__":
