@@ -2,19 +2,55 @@
   "slug": "genome-biology",
   "journal": "Genome Biology",
   "publisher": "BMC (Springer Nature)",
-  "checked": "2026-12-06",
+  "checked": "2026-12-07",
   "sources": [
     {
       "id": "guidelines",
       "title": "Submission guidelines",
       "url": "https://genomebiology.biomedcentral.com/submission-guidelines",
       "checked": "2026-12-06"
+    },
+    {
+      "id": "research-article",
+      "title": "Research article formatting rules",
+      "url": "https://link.springer.com/journal/13059/submission-guidelines/research",
+      "checked": "2026-12-07"
+    },
+    {
+      "id": "brief-report",
+      "title": "Brief report formatting rules",
+      "url": "https://link.springer.com/journal/13059/submission-guidelines/brief-report",
+      "checked": "2026-12-07"
     }
   ],
   "article_types": [
     {
       "name": "Research article",
-      "limits": []
+      "limits": [
+        {
+          "field": "abstract_words",
+          "source": "research-article",
+          "quote": "The Abstract should not exceed 250 words.",
+          "max": 250
+        }
+      ]
+    },
+    {
+      "name": "Brief report",
+      "limits": [
+        {
+          "field": "main_text_words",
+          "source": "brief-report",
+          "quote": "The main text should be around 1000-1500 words, excluding abstract, references, and figure legends, and should contain no headings.",
+          "max": 1500
+        },
+        {
+          "field": "abstract_words",
+          "source": "brief-report",
+          "quote": "The Abstract should not exceed 100 words.",
+          "max": 100
+        }
+      ]
     }
   ],
   "requirements": {
