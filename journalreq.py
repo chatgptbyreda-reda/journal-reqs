@@ -13,6 +13,7 @@ promise that the journal still says the same thing today.
 import argparse
 import json
 import os
+import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -117,6 +118,103 @@ def provenance_problems(journal):
     return problems
 
 
+# --- measuring a manuscript ------------------------------------------------
+
+# Headings whose words are not main text. Journals draw this line in different
+# places, so this is one reading of it, and the command prints the headings it
+# left out so the count can be checked against the journal's own definition.
+NOT_MAIN_TEXT = ("references", "bibliography", "acknowledg", "funding",
+                 "competing interest", "conflict of interest", "supplementary",
+                 "supporting information", "appendix", "author contribution")
+
+WORD = re.compile(r"\w+(?:['\u2019-]\w+)*", re.UNICODE)
+TODO = re.compile(r"\[TODO:[^\]]*\]")
+
+
+def _without_code(lines):
+    """Drop fenced code blocks: a pasted search string is not prose."""
+    kept = []
+    inside = False
+    for line in lines:
+        if line.lstrip().startswith("```"):
+            inside = not inside
+            continue
+        if not inside:
+            kept.append(line)
+    return kept
+
+
+def sections(text):
+    """Split a manuscript on its markdown headings into [(title, lines)]."""
+    found = [("", [])]
+    for line in text.splitlines():
+        stripped = line.lstrip()
+        if stripped.startswith("#"):
+            found.append((stripped.lstrip("#").strip(), []))
+        else:
+            found[-1][1].append(line)
+    return found
+
+
+def word_count(lines):
+    return len(WORD.findall(" ".join(_without_code(lines))))
+
+
+def measure_manuscript(path):
+    """Count the words under the headings of a manuscript file.
+
+    The abstract is the first section whose heading mentions an abstract. Every
+    other section counts as main text except the headings in NOT_MAIN_TEXT, and
+    the first heading in the file (the title) is left out. Code blocks are
+    skipped. What was counted and what was left out is returned, so the numbers
+    can be checked rather than trusted.
+    """
+    with open(path, encoding="utf-8") as handle:
+        text = handle.read()
+    abstract_lines = None
+    main_lines = []
+    counted = []
+    excluded = []
+    first_heading = True
+    for title, lines in sections(text):
+        low = title.lower()
+        if title and first_heading:
+            first_heading = False
+            excluded.append(title)
+            continue
+        if abstract_lines is None and "abstract" in low:
+            abstract_lines = lines
+            counted.append(title)
+            continue
+        if any(marker in low for marker in NOT_MAIN_TEXT):
+            excluded.append(title)
+            continue
+        if title:
+            counted.append(title)
+        main_lines.extend(lines)
+    return {"path": path,
+            "abstract_words": None if abstract_lines is None else word_count(abstract_lines),
+            "main_text_words": word_count(main_lines),
+            "open_todos": len(TODO.findall(text)),
+            "counted": counted,
+            "excluded": excluded}
+
+
+def render_measurement(measured):
+    lines = ["Measured %s" % measured["path"],
+             "  main text words   %d" % measured["main_text_words"],
+             "  abstract words    %s" % ("no abstract heading found"
+                                        if measured["abstract_words"] is None
+                                        else measured["abstract_words"]),
+             "  counted sections  %s" % (", ".join(measured["counted"]) or "none"),
+             "  left out          %s" % (", ".join(measured["excluded"]) or "nothing")]
+    if measured["open_todos"]:
+        lines.append("  ! %d [TODO: ...] markers remain, so these counts are of an "
+                     "unfinished manuscript" % measured["open_todos"])
+    return "\n".join(lines)
+
+
+
 def render(journal):
     lines = ["# %s" % journal["journal"],
              "",
@@ -132,6 +230,8 @@ def render(journal):
         lines.append("## Article types")
         for kind in types:
             lines.append("### %s" % kind["name"])
+            if not kind.get("limits"):
+                lines.append("- no limits recorded for this article type on the pages checked")
             for entry in kind.get("limits") or []:
                 label = dict(FIELDS).get(entry["field"], entry["field"])
                 if entry.get("unlimited"):
@@ -173,11 +273,21 @@ def cmd_show(args):
 def cmd_check(args):
     journal = find(args.journal)
     kind = article_type(journal, args.article_type)
+    words = args.words
+    abstract_words = args.abstract_words
+    if args.manuscript:
+        measured = measure_manuscript(args.manuscript)
+        if words is None:
+            words = measured["main_text_words"]
+        if abstract_words is None:
+            abstract_words = measured["abstract_words"]
+        print(render_measurement(measured))
+        print("")
     print("%s, %s" % (journal["journal"], kind["name"] if kind else "no article type recorded"))
-    rows = check(journal, words=args.words, abstract_words=args.abstract_words,
+    rows = check(journal, words=words, abstract_words=abstract_words,
                  display_items=args.display_items, name=args.article_type)
     if not rows:
-        print("nothing to compare: pass --words, --abstract-words or --display-items")
+        print("nothing to compare: pass --manuscript, --words, --abstract-words or --display-items")
         return 0
     over = 0
     for field, label, spec, value, verdict in rows:
@@ -189,8 +299,42 @@ def cmd_check(args):
         elif verdict == "no-limit":
             print("  ok      %-16s %s, the journal states no limit" % (label, value))
         else:
-            print("  unknown %-16s %s, the checked pages state no limit" % (label, value))
+            print("  unknown %-16s %s, the checked pages do not state a limit" % (label, value))
     return 1 if over else 0
+
+
+def cmd_match(args):
+    fits, over, unknown = [], [], []
+    for journal in load_all():
+        for kind in journal.get("article_types") or []:
+            rows = check(journal, words=args.words, abstract_words=args.abstract_words,
+                         display_items=args.display_items, name=kind["name"])
+            name = "%s, %s" % (journal["journal"], kind["name"])
+            broken = ["%s %s > %s" % (row[1], row[3], row[2]["max"])
+                      for row in rows if row[4] == "over"]
+            held = ["%s %s <= %s" % (row[1], row[3], row[2]["max"])
+                    for row in rows if row[4] == "ok"]
+            held += ["%s: no stated limit" % row[1] for row in rows if row[4] == "no-limit"]
+            if broken:
+                over.append("%s: %s" % (name, "; ".join(broken)))
+            elif held:
+                fits.append("%s: %s" % (name, "; ".join(held)))
+            else:
+                unknown.append("%s: the checked pages state no limit for this" % name)
+    for heading, entries in (("fits as it stands", fits),
+                             ("over a stated limit", over),
+                             ("cannot say", unknown)):
+        if not entries:
+            continue
+        print("%s:" % heading)
+        for entry in entries:
+            print("  %s" % entry)
+        print("")
+    print("%d of %d journal and article types fit what you described"
+          % (len(fits), len(fits) + len(over) + len(unknown)))
+    if not args.words and not args.abstract_words and not args.display_items:
+        print("nothing described: pass --words, --abstract-words or --display-items")
+    return 0 if fits else 1
 
 
 def cmd_verify(args):
@@ -219,10 +363,17 @@ def build_parser():
     p = sub.add_parser("check", help="compare a manuscript with a journal's limits")
     p.add_argument("--journal", required=True)
     p.add_argument("--article-type")
+    p.add_argument("--manuscript", help="a manuscript file; its abstract and main text are counted")
     p.add_argument("--words", type=int)
     p.add_argument("--abstract-words", type=int)
     p.add_argument("--display-items", type=int)
     p.set_defaults(func=cmd_check)
+
+    p = sub.add_parser("match", help="which covered journals and article types a manuscript fits")
+    p.add_argument("--words", type=int)
+    p.add_argument("--abstract-words", type=int)
+    p.add_argument("--display-items", type=int)
+    p.set_defaults(func=cmd_match)
 
     p = sub.add_parser("verify", help="check that every stated fact has a source and a quote")
     p.set_defaults(func=cmd_verify)
