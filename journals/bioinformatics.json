@@ -1,0 +1,64 @@
+{
+  "slug": "bioinformatics",
+  "journal": "Bioinformatics",
+  "publisher": "Oxford University Press",
+  "checked": "2026-12-17",
+  "sources": [
+    {
+      "id": "guidelines",
+      "title": "Author guidelines",
+      "url": "https://academic.oup.com/bioinformatics/pages/General_Instructions",
+      "checked": "2026-12-17"
+    }
+  ],
+  "article_types": [
+    {
+      "name": "Original Paper",
+      "limits": [
+        {
+          "field": "main_text_words",
+          "source": "guidelines",
+          "quote": "Original Papers (Up to 7 pages; this is approx. 5,000 words. excluding figures)",
+          "max": 5000
+        }
+      ]
+    },
+    {
+      "name": "Application Note",
+      "limits": [
+        {
+          "field": "main_text_words",
+          "source": "guidelines",
+          "quote": "Application Notes (Up to 4 pages; this is approx. 2,600 words or 2,000 words plus one figure)",
+          "max": 2600
+        }
+      ]
+    }
+  ],
+  "requirements": {
+    "data_availability": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "a data availability statement is required",
+      "quote": "The inclusion of a data availability statement is a requirement for papers published in the Journal."
+    },
+    "orcid": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "required for the submitting author at submission",
+      "quote": "Submitting authors are required to provide an ORCID iD (Open Researcher and Contributor iD) at submission."
+    },
+    "preprint": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "an Author’s Original Version may be posted before submission",
+      "quote": "As an author, you retain the right to make an Author’s Original Version (preprint) available through various channels and this does not prevent submission to the Journal."
+    },
+    "publication_charge": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "an open access charge is paid by the corresponding author",
+      "quote": "The corresponding author will need to arrange payment of an open access charge to publish in the Journal."
+    }
+  }
+}
