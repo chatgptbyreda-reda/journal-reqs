@@ -1,0 +1,47 @@
+{
+  "slug": "molecular-genetics-and-genomic-medicine",
+  "journal": "Molecular Genetics & Genomic Medicine",
+  "publisher": "Wiley",
+  "checked": "2026-12-17",
+  "sources": [
+    {
+      "id": "guidelines",
+      "title": "Author guidelines",
+      "url": "https://onlinelibrary.wiley.com/page/journal/23249269/homepage/forauthors.html",
+      "checked": "2026-12-17"
+    }
+  ],
+  "article_types": [
+    {
+      "name": "Research article",
+      "limits": [
+        {
+          "field": "abstract_words",
+          "source": "guidelines",
+          "quote": "Please provide a structured abstract of 200 words containing the major keywords summarizing the article.",
+          "max": 200
+        }
+      ]
+    }
+  ],
+  "requirements": {
+    "reporting_checklist": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "authors are encouraged to follow recognised research reporting standards, with no specific checklist named",
+      "quote": "Authors are encouraged to adhere to recognized research reporting standards."
+    },
+    "orcid": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "the submission system prompts for an ORCiD iD",
+      "quote": "The submission system will prompt the author to use an ORCiD ID (a unique author identifier) to help distinguish their work from that of other researchers."
+    },
+    "publication_charge": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "authors of accepted papers pay an article publication charge and publish under a Creative Commons licence",
+      "quote": "Authors of accepted papers pay an Article Publication Charge and their papers are published under a Creative Commons license."
+    }
+  }
+}

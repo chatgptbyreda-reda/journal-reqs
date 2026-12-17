@@ -1,0 +1,47 @@
+{
+  "slug": "human-genetics",
+  "journal": "Human Genetics",
+  "publisher": "Springer Nature",
+  "checked": "2026-12-17",
+  "sources": [
+    {
+      "id": "guidelines",
+      "title": "Submission guidelines",
+      "url": "https://link.springer.com/journal/439/submission-guidelines",
+      "checked": "2026-12-17"
+    }
+  ],
+  "article_types": [
+    {
+      "name": "Brief Report",
+      "limits": [
+        {
+          "field": "main_text_words",
+          "source": "guidelines",
+          "quote": "Manuscripts submitted as Brief Reports should be concise and limited to 750–1,000 words in the main text (excluding references, figure legends, and supplementary material).",
+          "max": 1000
+        },
+        {
+          "field": "abstract_words",
+          "source": "guidelines",
+          "quote": "Please provide an abstract of 150 to 250 words.",
+          "max": 250
+        }
+      ]
+    }
+  ],
+  "requirements": {
+    "data_availability": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "an optional statement of data availability is encouraged, not required",
+      "quote": "This journal encourages authors to provide an optional statement of data availability in their article."
+    },
+    "orcid": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "recommended, not required",
+      "quote": "Authors are recommended to use their ORCID ID when submitting an article for consideration or acquire an ORCID ID via the submission process."
+    }
+  }
+}

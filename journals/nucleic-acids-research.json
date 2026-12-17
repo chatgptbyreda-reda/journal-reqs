@@ -54,6 +54,12 @@
       "source": "guidelines",
       "text": "fully open access: the open access charge or an institutional agreement must cover the APC",
       "quote": "As the Journal is fully open access, you must pay the open access charge or request to use an institutional agreement to pay the article processing charge (APC) through our licencing and payment portal, SciPris."
+    },
+    "reporting_checklist": {
+      "stated": true,
+      "source": "guidelines",
+      "text": "authors working with animals are encouraged to follow the ARRIVE guidelines; nothing else is named",
+      "quote": "You are encouraged to consult the ARRIVE guidelines recommended by the National Centre for the Replacement, Refinement and Reduction of Animals in Research (NC3R)."
     }
   }
 }
