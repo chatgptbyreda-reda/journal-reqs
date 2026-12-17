@@ -1,6 +1,6 @@
 # journal-reqs
 
-What eight genetics journals actually ask for, with the page each answer came
+What eleven genetics journals actually ask for, with the page each answer came
 from and the sentence that says it.
 
 Word limits, abstract limits, data availability statements, ORCID rules and
@@ -133,6 +133,10 @@ Every stated fact in `journals/*.json` carries four things:
 source that is not listed. The tests run it too, so a fact cannot drift away
 from its evidence.
 
+`reporting_checklist` records a reporting standard only where the page
+names one (for example the ARRIVE guidelines). Most of these pages name
+none, so the field is absent rather than guessed.
+
 A requirement that the checked pages do not answer is recorded as
 `{"stated": false, "note": "..."}` rather than being left out, so the gap is
 visible instead of looking like an oversight.
@@ -146,9 +150,12 @@ visible instead of looking like an oversight.
 | BMC Genomics | Research article: abstract 350 words | figure and table text limits, data availability, dataset citation, APC |
 | Genetics | Investigations: no limit; Brief Investigation: 3000 words | data availability, ORCID (encouraged), preprint, APC |
 | G3 | Investigations: no limit; Dialogue and Debate: 2,500 words | data availability, ORCID (encouraged), preprint, APC |
-| Nucleic Acids Research | Article: abstract 200 words | data availability, ORCID (required), preprint, APC |
-| Molecular Biology and Evolution | abstract 250 words; Brief Communication: abstract 150, text 2,000, 3 display items | data availability, ORCID (required), preprint, APC |
+| Nucleic Acids Research | Article: abstract 200 words | data availability, ORCID (required), preprint, APC, ARRIVE (encouraged) |
+| Molecular Biology and Evolution | abstract 250 words; Brief Communication: abstract 150, text 2,000, 3 display items | data availability, ORCID (required), preprint, APC, ARRIVE (encouraged) |
 | Nature Genetics | Article 4,000 words / abstract 150 / 8 items; Letter 2,000 / 150; Brief Communication 1,500 / 70; Analysis 3,000 / 150 / 6 | ORCID at acceptance, data availability statement, dataset citation |
+| Bioinformatics | Original Paper: 5,000 words; Application Note: 2,600 words | data availability, ORCID (required), preprint, open access charge |
+| Human Genetics | Brief Report: 750-1,000 words, abstract 150-250 words | data availability (optional), ORCID (recommended) |
+| Molecular Genetics & Genomic Medicine | Research article: structured abstract 200 words | reporting standards, ORCID prompt, publication charge |
 
 "None stated on the page checked" is the honest answer for a page that never
 mentions a word count, not a claim that the journal has no limit.
